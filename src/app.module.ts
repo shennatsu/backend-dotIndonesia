@@ -7,7 +7,6 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       type: 'postgres', // Database type (mysql, postgres, sqlite, etc.)
       host: 'localhost',
       port: 5432,
-      entities: [User, Task],
       username: 'postgres',
       password: 'postgres',
       database: 'your_db_name',
