@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-
+import { AuthModule } from './auth/auth.module';
+import { TaskModule } from './tasks/task.module';
 @Module({
   imports: [
     TypeOrmModule.forRoot({
@@ -13,6 +14,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
       autoLoadEntities: true, // Automatically loads entity files
       synchronize: true, // Don't use true in production (syncs schema)
     }),
+    AuthModule,
+    TaskModule,
   ],
 })
 export class AppModule {}
