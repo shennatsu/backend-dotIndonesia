@@ -18,18 +18,18 @@ export class TasksController {
   async getTasks(@Request() req: any) {
     return this.taskService.getTaskForUser(req.user.userId);  }
 
-  @Patch(':id')
+@Patch(':id')
   async updateTask(
     @Param('id') id: number, 
     @Body() updateTaskDto: UpdateTaskDto, 
     @Request() req: any
   ) {
-    return this.taskService.updateTask(id, req.user.userId, updateTaskDto);
+    return this.taskService.updateTask(req.user.userId, id, updateTaskDto);
   }
 
   @Delete(':id')
   async deleteTask(@Param('id') id: number, @Request() req: any) {
-    await this.taskService.deleteTask(id, req.user.userId);
+    await this.taskService.deleteTask(req.user.userId, id);
     return { message: `Task with ID ${id} has been deleted successfully` };
-  }
+  } 
 }
