@@ -5,14 +5,14 @@ import { TaskModule } from './tasks/task.module';
 @Module({
   imports: [
     TypeOrmModule.forRoot({
-      type: 'postgres', // Database type (mysql, postgres, sqlite, etc.)
+      type: 'postgres', 
       host: 'localhost',
       port: 5432,
       username: 'postgres',
       password: 'postgres',
-      database: 'your_db_name',
-      autoLoadEntities: true, // Automatically loads entity files
-      synchronize: true, // Don't use true in production (syncs schema)
+      database: 'task_manager_db',
+      autoLoadEntities: true, 
+      synchronize: true, 
     }),
     AuthModule,
     TaskModule,
