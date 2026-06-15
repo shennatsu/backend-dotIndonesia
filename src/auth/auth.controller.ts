@@ -1,17 +1,20 @@
-import { Controller, Post, Body } from '@nestjs/common';
-import { LoginDto } from './dto/login.dto';
+import { Controller, Post, Body, UseGuards, Request } from '@nestjs/common';
+import { AuthService } from './auth.service';
 import { RegisterDto } from './dto/register.dto';
-import { LocalAuthGuard } from './guards/local-auth.guards';  
+import { LocalAuthGuard } from './guards/local-auth.guards'; 
 
 @Controller('auth')
 export class AuthController {
+  constructor(private authService: AuthService) {}
+
   @Post('register')
- async register(@Body() registerDto: RegisterDto) {
-    return { message: 'User registered successfully', data: registerDto };
+  async register(@Body() registerDto: RegisterDto) {
+    return this.authService.register(registerDto);
   }
 
+  @UseGuards(LocalAuthGuard) 
   @Post('login')
-  async login(@Body() loginDto: LoginDto) {
-    return { message: 'User logged in successfully', data: loginDto };
+  async login(@Request() req: any) {
+    return this.authService.login(req.user);
   }
 }
