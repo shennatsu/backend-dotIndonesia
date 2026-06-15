@@ -14,3 +14,7 @@ A RESTful API for managing tasks, built with **NestJS**, **TypeORM**, and **Post
 1. **Clone the repository and install dependencies:**
    ```bash
    npm install
+
+## API Documentation
+Import `Task-Manager-API.postman_collection.json` ke Postman.
+Jalankan Register → Login, token otomatis tersimpan.

@@ -55,5 +55,38 @@ describe('AuthController (e2e)', () => {
           expect(res.body).toHaveProperty('access_token');
         });
     });
-  });
+
+    it('GET /users/me - should FAIL (401) without token', () => {
+  return request(app.getHttpServer())
+    .get('/users/me')
+    .expect(401); 
 });
+
+it('GET /users/me - should FAIL (401) with invalid/fake token', () => {
+  return request(app.getHttpServer())
+    .get('/users/me')
+    .set('Authorization', 'Bearer ini_token_palsu_123')
+    .expect(401);
+});
+
+it('GET /users/me - should SUCCESS (200) with valid token', async () => {
+  const loginRes = await request(app.getHttpServer())
+    .post('/auth/login')
+    .send({ email: testEmail, password: testPassword });
+
+  const token = loginRes.body.access_token;
+
+  return request(app.getHttpServer())
+    .get('/users/me')
+    .set('Authorization', `Bearer ${token}`)
+    .expect(200)
+    .expect((res) => {
+      expect(res.body).toHaveProperty('id');
+      expect(res.body.email).toEqual(testEmail);
+    });
+
+  });       
+
+  });       
+
+});         

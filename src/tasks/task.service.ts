@@ -35,7 +35,7 @@ export class TaskService {
   async updateTask(UserId: number, taskId: number, updateTaskDto: UpdateTaskDto): Promise<Task> {
   const task = await this.taskRepository.findOne({ where: { id: taskId, user: { id: UserId } } });
   if (!task) {
-    throw new NotFoundException('`Task with ID ${taskId} not found');
+    throw new NotFoundException(`Task with ID ${taskId} not found`);
   }
    Object.assign(task, updateTaskDto);
     return this.taskRepository.save(task);
@@ -45,7 +45,7 @@ export class TaskService {
   async deleteTask(UserId: number, taskId: number): Promise<void> {
     const result = await this.taskRepository.delete({ id: taskId, user: { id: UserId } });
     if (result.affected === 0) {
-      throw new NotFoundException('`Task with ID ${taskId} not found');
+    throw new NotFoundException(`Task with ID ${taskId} not found`);
     }
   }
 }
